@@ -1,0 +1,832 @@
+<!--
+  #SEL Elite — bold lime/black brand, dynamic motion.
+  Logo recreated in CSS (chunky hashtag + lime pill "SEL ELITE") to match the uploaded mark exactly.
+  Palette sampled from the logo: electric lime + black + white.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="#SEL Elite — a complete, beautifully crafted Social Emotional Learning experience for schools, aligned with CASEL, ASCA, and the UAE School Inspection Framework. Share. Engage. Lead.">
+<title>#SEL Elite — Share. Engage. Lead.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lime:#c9e61f; --lime-d:#a7c40c; --lime-soft:#eef8be; --lime-glow:rgba(201,230,31,.5);
+  --black:#0d0e08; --ink:#14160c; --muted:#5d6150; --line:#e7e9d8;
+  --bg:#ffffff; --bg-2:#f6f8ec; --card:#ffffff; --logo-ink:#0d0e08;
+  --shadow:0 22px 55px -26px rgba(13,14,8,.4); --shadow-sm:0 12px 28px -16px rgba(13,14,8,.32);
+  --rad:20px; --maxw:1180px; --t:.5s cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="dark"]{
+  --lime:#cdea2a; --lime-d:#aacb16; --lime-soft:#23280f; --lime-glow:rgba(205,234,42,.4);
+  --ink:#f1f4e6; --muted:#9ba08a; --line:#262a18; --bg:#0b0c07; --bg-2:#11130b; --card:#14160d;
+  --logo-ink:#ffffff; --shadow:0 22px 55px -24px rgba(0,0,0,.7); --shadow-sm:0 12px 28px -16px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;
+  overflow-x:hidden;transition:background var(--t),color var(--t)}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;color:var(--ink);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+section{padding:100px 24px;position:relative;overflow:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.alt{background:var(--bg-2)}
+.center{text-align:center}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);z-index:1100;width:0;box-shadow:0 0 12px var(--lime-glow)}
+
+/* highlight */
+.hl{background:linear-gradient(transparent 58%,var(--lime) 58%);padding:0 .08em;border-radius:2px}
+.lime-txt{color:var(--lime-d)}
+[data-theme="dark"] .lime-txt{color:var(--lime)}
+
+/* section header */
+.shead{margin-bottom:54px}
+.shead.center{max-width:680px;margin:0 auto 54px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:'Poppins';font-weight:800;font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--black);background:var(--lime);padding:8px 16px;border-radius:30px;margin-bottom:18px}
+[data-theme="dark"] .kicker{color:#0d0e08}
+.sec-title{font-size:clamp(2rem,4.6vw,3.2rem)}
+.sec-sub{color:var(--muted);font-size:1.08rem;margin-top:16px;max-width:600px}
+.center .sec-sub{margin-left:auto;margin-right:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Poppins';font-weight:700;font-size:.95rem;
+  padding:14px 28px;border-radius:50px;border:none;cursor:pointer;transition:var(--t);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transition:.6s;transform:skewX(-20deg)}
+.btn:hover::after{left:130%}
+.btn-lime{background:var(--lime);color:#0d0e08}
+.btn-lime:hover{transform:translateY(-3px);box-shadow:0 16px 34px -10px var(--lime-glow)}
+.btn-dark{background:var(--black);color:#fff}
+[data-theme="dark"] .btn-dark{background:#fff;color:#0d0e08}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--lime);transform:translateY(-3px)}
+.pulse{animation:pulseBtn 2.2s infinite}
+@keyframes pulseBtn{0%{box-shadow:0 0 0 0 var(--lime-glow)}70%{box-shadow:0 0 0 14px rgba(201,230,31,0)}100%{box-shadow:0 0 0 0 rgba(201,230,31,0)}}
+
+/* LOGO (recreated) */
+.logo{position:relative;display:inline-flex;flex-direction:column;align-items:center;user-select:none}
+.logo .hash{font-family:'Alfa Slab One',serif;color:var(--logo-ink);line-height:1;transform:rotate(-8deg);position:relative;z-index:2;font-size:30px;margin-bottom:-8px;transition:color var(--t)}
+.logo .pill{background:var(--lime);display:flex;flex-direction:column;align-items:center;line-height:.84;
+  padding:5px 14px 7px;border-radius:11px;box-shadow:0 6px 16px -8px var(--lime-glow)}
+.logo .pill span{font-family:'Alfa Slab One',serif;color:#0d0e08;font-size:15px;letter-spacing:.6px}
+.logo.lg .hash{font-size:clamp(70px,11vw,104px);margin-bottom:clamp(-22px,-2.4vw,-16px)}
+.logo.lg .pill{padding:12px 30px 16px;border-radius:26px}
+.logo.lg .pill span{font-size:clamp(34px,5.4vw,50px)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:1000;transition:var(--t)}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1300px;margin:0 auto;padding:16px 28px;transition:var(--t)}
+header.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.scrolled nav{padding:9px 28px}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{font-size:.92rem;font-weight:600;position:relative;transition:.25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:3px;background:var(--lime);transition:.3s;border-radius:3px}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:11px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:var(--t);font-size:.95rem;font-weight:800}
+.icon-btn:hover{border-color:var(--lime);transform:translateY(-2px) rotate(8deg)}
+.lang-btn{width:auto;padding:0 15px;font-family:'Poppins';font-size:.8rem;border-radius:24px}
+.nav-cta{padding:11px 22px;font-size:.86rem}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{width:24px;height:3px;background:var(--ink);border-radius:3px;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* HERO */
+.hero{padding-top:140px;padding-bottom:40px;min-height:92vh;display:flex;align-items:center}
+.blob{position:absolute;border-radius:50%;filter:blur(8px);z-index:0;pointer-events:none}
+.blob.b1{width:480px;height:480px;background:radial-gradient(circle,var(--lime-glow),transparent 62%);top:-120px;right:-80px;animation:float1 11s ease-in-out infinite}
+.blob.b2{width:360px;height:360px;background:radial-gradient(circle,rgba(201,230,31,.28),transparent 60%);bottom:-100px;left:-60px;animation:float2 13s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,30px) scale(1.08)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(36px,-24px)}}
+.ghash{position:absolute;font-family:'Alfa Slab One';color:var(--lime);opacity:.13;z-index:0;pointer-events:none}
+.ghash.g1{font-size:120px;top:18%;left:6%;animation:drift 16s ease-in-out infinite}
+.ghash.g2{font-size:80px;bottom:14%;right:10%;animation:drift 12s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-26px) rotate(6deg)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);font-weight:900}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;font-family:'Poppins';font-weight:700;background:var(--card);
+  border:2px solid var(--line);padding:8px 18px;border-radius:40px;font-size:.86rem;margin-bottom:22px}
+.hero .tag b{color:var(--lime-d)}[data-theme="dark"] .hero .tag b{color:var(--lime)}
+.hero p.sub{font-size:1.15rem;color:var(--muted);margin:24px 0 32px;max-width:520px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-logo-wrap{display:grid;place-items:center;position:relative}
+.hero-logo-wrap .ring{position:absolute;width:115%;aspect-ratio:1;border:2px dashed var(--lime);border-radius:50%;opacity:.4;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-anim{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* TICKER */
+.ticker{background:var(--black);overflow:hidden;padding:16px 0;transform:rotate(-1.4deg) scale(1.04);margin:10px 0}
+[data-theme="dark"] .ticker{background:var(--lime)}
+.ticker-row{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:marq 22s linear infinite;align-items:center}
+.ticker-row .it{font-family:'Alfa Slab One';font-size:1.5rem;color:var(--lime);display:flex;align-items:center;gap:40px}
+[data-theme="dark"] .ticker-row .it{color:#0d0e08}
+.ticker-row .it::after{content:"✦";color:#fff;font-size:1rem}
+[data-theme="dark"] .ticker-row .it::after{color:#0d0e08}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* hero stats */
+.hero-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:54px}
+.hstat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 12px;text-align:center;transition:var(--t)}
+.hstat:hover{border-color:var(--lime);transform:translateY(-6px)}
+.hstat .num{font-family:'Alfa Slab One';font-size:2.1rem;color:var(--ink);line-height:1}
+.hstat .lbl{font-size:.76rem;color:var(--muted);margin-top:8px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.vm{display:flex;gap:18px;padding:20px 0;border-bottom:2px solid var(--line)}
+.vm:last-child{border:none}
+.vm .vi{width:50px;height:50px;border-radius:14px;background:var(--lime);color:#0d0e08;display:grid;place-items:center;flex:none;font-size:1.4rem;transition:var(--t)}
+.vm:hover .vi{transform:rotate(-8deg) scale(1.08)}
+.vm b{font-family:'Poppins';font-weight:800;font-size:1.1rem;display:block;margin-bottom:3px}
+.vm p{color:var(--muted);font-size:.95rem}
+.flow{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fstep{text-align:center;flex:1}
+.fstep .fc{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:var(--lime-soft);border:2px solid var(--lime);animation:bob 5s ease-in-out infinite}
+.fstep:nth-child(3) .fc{animation-delay:.6s}.fstep:nth-child(5) .fc{animation-delay:1.2s}
+.fstep b{font-family:'Poppins';font-weight:800;display:block}
+.fstep span{font-size:.8rem;color:var(--muted)}
+.farr{color:var(--lime-d);font-size:1.5rem;font-weight:800}[data-theme="dark"] .farr{color:var(--lime)}
+
+/* CYCLE */
+.journey{position:relative}
+.jline{position:absolute;top:42px;left:9%;right:9%;height:3px;background:repeating-linear-gradient(90deg,var(--lime) 0 12px,transparent 12px 24px);z-index:0}
+.jstages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;z-index:2}
+.jstage{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px 26px 26px;cursor:pointer;transition:var(--t);text-align:center}
+.jstage:hover{transform:translateY(-6px)}
+.jstage.active{border-color:var(--lime);box-shadow:var(--shadow-sm)}
+.jstage .jn{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-family:'Alfa Slab One';font-size:1.5rem;border:4px solid var(--card);transition:var(--t)}
+.jstage h3{font-size:1.5rem;font-weight:800}
+.jstage .jv{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.jstage .jv span{font-size:.78rem;color:var(--muted);background:var(--bg-2);padding:5px 12px;border-radius:20px}
+.jdetail{margin-top:28px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:36px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.jdetail .big{font-family:'Alfa Slab One';font-size:2.8rem;line-height:1}
+.jdetail p{color:var(--muted);font-size:1.04rem}
+
+/* CURRICULUM */
+.cur-grid{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+.cur-rail{display:flex;flex-direction:column;gap:8px}
+.cur-rail button{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;transition:var(--t);font-family:'Inter';text-align:left}
+.cur-rail button .gn{font-family:'Alfa Slab One';font-size:1.3rem;color:var(--lime-d);width:28px}
+[data-theme="dark"] .cur-rail button .gn{color:var(--lime)}
+.cur-rail button b{font-size:.9rem;font-weight:700}
+.cur-rail button:hover{transform:translateX(5px);border-color:var(--lime)}
+.cur-rail button.active{background:var(--black);border-color:var(--black)}
+[data-theme="dark"] .cur-rail button.active{background:var(--lime);border-color:var(--lime)}
+.cur-rail button.active b{color:#fff}.cur-rail button.active .gn{color:var(--lime)}
+[data-theme="dark"] .cur-rail button.active b,[data-theme="dark"] .cur-rail button.active .gn{color:#0d0e08}
+.cur-panel{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cp-head{padding:32px 36px;color:#fff;position:relative}
+.cp-head .gr{font-size:.92rem;opacity:.92}
+.cp-head h3{color:#fff;font-size:1.9rem;margin:2px 0 4px}
+.cp-head .badge{position:absolute;top:32px;right:36px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:8px 16px;border-radius:30px;font-size:.8rem;font-weight:700}
+.cp-body{padding:32px 36px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px}
+.cp-body h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:16px}
+.urow{display:flex;gap:14px;padding:13px 0;border-bottom:2px dashed var(--line)}
+.urow:last-child{border:none}
+.un{width:32px;height:32px;border-radius:9px;background:var(--lime);color:#0d0e08;font-family:'Alfa Slab One';font-size:.95rem;display:grid;place-items:center;flex:none}
+.urow b{font-family:'Poppins';font-weight:700;display:block}
+.urow span{font-size:.82rem;color:var(--muted)}
+.oc{display:flex;gap:10px;font-size:.92rem;color:var(--muted);margin-bottom:12px}
+.oc svg{color:var(--lime-d);flex:none;margin-top:4px}[data-theme="dark"] .oc svg{color:var(--lime)}
+.samp{background:var(--bg-2);border-radius:11px;padding:11px 14px;font-size:.86rem;margin-bottom:8px}
+.samp b{font-family:'Poppins';font-weight:700}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:148px;gap:16px}
+.bcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px;transition:var(--t);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.bcard::before{content:"";position:absolute;inset:auto auto -40px -40px;width:90px;height:90px;border-radius:50%;background:var(--lime);opacity:0;transition:.4s}
+.bcard:hover{transform:translateY(-6px);border-color:var(--lime)}
+.bcard:hover::before{opacity:.14}
+.bcard .bi{font-size:1.8rem}
+.bcard b{font-family:'Poppins';font-weight:800;font-size:1.05rem}
+.bcard span{font-size:.8rem;color:var(--muted)}
+.bcard.wide{grid-column:span 2}.bcard.tall{grid-row:span 2}
+.bcard.feat{background:var(--black);color:#fff;border-color:var(--black)}
+.bcard.feat span{color:rgba(255,255,255,.7)}
+[data-theme="dark"] .bcard.feat{background:var(--lime);color:#0d0e08;border-color:var(--lime)}
+[data-theme="dark"] .bcard.feat span{color:rgba(13,14,8,.7)}
+
+/* ALIGNMENT */
+.align-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.acard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:34px 28px;transition:var(--t);display:flex;gap:20px;align-items:flex-start}
+.acard:hover{transform:translateY(-6px);border-color:var(--lime)}
+.abadge{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-family:'Alfa Slab One';font-size:.95rem;flex:none}
+.acard h3{font-size:1.18rem;margin-bottom:6px}
+.acard p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.acard .dl{font-family:'Poppins';font-weight:700;font-size:.84rem;color:var(--lime-d);display:inline-flex;gap:6px}
+[data-theme="dark"] .acard .dl{color:var(--lime)}
+
+/* TIMELINE */
+.tl{max-width:840px;margin:0 auto}
+.tl-item{display:grid;grid-template-columns:84px 1fr;gap:26px;padding:24px 0;border-top:2px solid var(--line);align-items:start}
+.tl-item:hover .tn{background:var(--lime);color:#0d0e08;transform:rotate(-6deg)}
+.tn{font-family:'Alfa Slab One';font-size:1.7rem;color:#fff;background:var(--black);width:68px;height:68px;border-radius:18px;display:grid;place-items:center;transition:var(--t)}
+[data-theme="dark"] .tn{background:var(--lime);color:#0d0e08}
+.tl-item h4{font-size:1.25rem;margin-bottom:5px}
+.tl-item p{color:var(--muted);font-size:.95rem}
+
+/* CPD */
+.cpd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:40px}
+.cpd{display:flex;gap:18px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:26px;transition:var(--t)}
+.cpd:hover{transform:translateY(-5px);border-color:var(--lime)}
+.cpd .ci{width:60px;height:60px;border-radius:16px;background:var(--lime);color:#0d0e08;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.cpd h4{font-size:1.12rem;margin-bottom:5px}
+.cpd p{color:var(--muted);font-size:.9rem}
+.cert-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cert{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:50px;padding:12px 24px;font-family:'Poppins';font-weight:700;font-size:.9rem;transition:var(--t)}
+.cert:hover{border-color:var(--lime);transform:translateY(-3px)}
+.cert .cb{width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--lime);display:grid;place-items:center;font-size:.85rem}
+[data-theme="dark"] .cert .cb{background:var(--lime);color:#0d0e08}
+
+/* IMPACT */
+.impact{background:var(--black)}
+.impact .sec-title,.impact h2{color:#fff}
+.impact .sec-sub{color:rgba(255,255,255,.75)}
+.impact .kicker{background:var(--lime)}
+.imp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.icard{text-align:center;padding:20px 10px;border-left:2px solid rgba(255,255,255,.12)}
+.icard:first-child{border:none}
+.icard .pct{font-family:'Alfa Slab One';font-size:3.1rem;color:var(--lime);line-height:1}
+.icard .il{font-size:.88rem;margin-top:10px;color:rgba(255,255,255,.82)}
+
+/* TESTIMONIALS */
+.tc{max-width:860px;margin:0 auto;overflow:hidden}
+.ttrack{display:flex;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.tslide{min-width:100%;padding:6px}
+.tq{text-align:center;padding:20px}
+.tq .mark{font-family:'Alfa Slab One';font-size:4rem;color:var(--lime);line-height:.5;display:block;margin-bottom:14px}
+.tq p{font-family:'Poppins';font-weight:700;font-size:clamp(1.25rem,2.8vw,1.7rem);margin-bottom:24px;line-height:1.4}
+.tperson{display:flex;align-items:center;justify-content:center;gap:14px}
+.tav{width:54px;height:54px;border-radius:50%;background:var(--lime);color:#0d0e08;font-family:'Alfa Slab One';font-size:1.1rem;display:grid;place-items:center}
+.tperson b{font-family:'Poppins';font-weight:800;display:block}.tperson span{font-size:.85rem;color:var(--muted)}
+.tctrls{display:flex;justify-content:center;gap:14px;margin-top:28px;align-items:center}
+.tdots{display:flex;gap:8px}
+.tdot{width:9px;height:9px;border-radius:50%;background:var(--line);border:none;cursor:pointer;transition:.3s}
+.tdot.active{background:var(--lime);width:28px;border-radius:6px}
+.tarr{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:var(--t);color:var(--ink);font-size:1.2rem}
+.tarr:hover{background:var(--lime);color:#0d0e08;border-color:var(--lime)}
+
+/* SHARE STORY */
+.share-card{max-width:720px;margin:64px auto 0;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:40px;text-align:center;position:relative;overflow:hidden}
+.share-card::before{content:"#";position:absolute;top:-30px;right:-10px;font-family:'Alfa Slab One';font-size:130px;color:var(--lime);opacity:.12}
+.share-card .aud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 26px}
+.share-card .aud span{background:var(--lime-soft);border:2px solid var(--lime);color:var(--ink);font-family:'Poppins';font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:30px}
+[data-theme="dark"] .share-card .aud span{color:var(--ink)}
+
+/* RESOURCES */
+.res-search{max-width:420px;margin:0 auto 18px;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:50px;padding:11px 22px}
+.res-search input{border:none;background:none;outline:none;flex:1;font-family:inherit;font-size:.95rem;color:var(--ink)}
+.res-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.res-filters button{padding:8px 18px;border-radius:50px;border:2px solid var(--line);background:var(--card);font-size:.84rem;font-weight:700;cursor:pointer;transition:var(--t);color:var(--muted)}
+.res-filters button.active{background:var(--lime);color:#0d0e08;border-color:var(--lime)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rcard{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;transition:var(--t);cursor:pointer}
+.rcard:hover{transform:translateY(-8px);border-color:var(--lime)}
+.rimg{height:148px;display:grid;place-items:center;color:#0d0e08;font-size:2.2rem;position:relative;background:var(--lime)}
+.rcat{position:absolute;top:14px;left:14px;background:#0d0e08;color:var(--lime);font-size:.7rem;font-weight:700;padding:5px 12px;border-radius:20px;font-family:'Poppins'}
+.rbody{padding:22px}
+.rbody h4{font-size:1.08rem;margin-bottom:8px}
+.rbody p{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.rmeta{font-size:.78rem;color:var(--muted);display:flex;gap:14px}
+.res-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:158px;gap:14px}
+.gitem{border-radius:18px;overflow:hidden;position:relative;cursor:pointer;display:grid;place-items:center;transition:var(--t)}
+.gitem:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gitem:nth-child(6){grid-row:span 2}
+.gitem::after{content:"";position:absolute;inset:0;background:var(--lime);opacity:0;transition:.35s;mix-blend-mode:multiply}
+.gitem:hover::after{opacity:.35}.gitem:hover{transform:scale(.98)}
+.glabel{position:relative;z-index:2;font-family:'Poppins';font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#fff}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.fitem{border-top:2px solid var(--line);transition:var(--t)}
+.fitem:last-child{border-bottom:2px solid var(--line)}
+.fq{padding:22px 6px;display:flex;justify-content:space-between;gap:16px;cursor:pointer;font-family:'Poppins';font-weight:700;font-size:1.12rem;align-items:center}
+.fq .qi{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:.35s;font-size:1.2rem;color:var(--lime-d)}
+[data-theme="dark"] .fq .qi{color:var(--lime)}
+.fitem.open .qi{background:var(--lime);color:#0d0e08;border-color:var(--lime);transform:rotate(135deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted)}
+.fa div{padding:0 6px 22px;font-size:.96rem}
+
+/* DEMO */
+.demo-band{background:var(--lime);border-radius:30px;padding:54px;max-width:var(--maxw);margin:0 auto;text-align:center;position:relative;overflow:hidden}
+.demo-band .ghash{opacity:.16;color:#0d0e08}
+.demo-band>*{position:relative;z-index:2}
+.demo-band .kicker{background:#0d0e08;color:var(--lime)}
+.demo-band h2{color:#0d0e08;font-size:clamp(1.8rem,4vw,2.7rem)}
+.demo-band p{color:rgba(13,14,8,.8);max-width:520px;margin:14px auto 28px}
+.slots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.slot{background:rgba(13,14,8,.08);border:2px solid rgba(13,14,8,.2);border-radius:14px;padding:13px 22px;cursor:pointer;transition:var(--t);font-family:'Poppins';font-weight:700;font-size:.88rem;color:#0d0e08}
+.slot:hover,.slot.sel{background:#0d0e08;color:var(--lime);border-color:#0d0e08}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cform{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:36px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{font-size:.82rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg-2);font-family:inherit;font-size:.92rem;color:var(--ink);transition:.25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--lime);background:var(--card)}
+.field textarea{resize:vertical;min-height:96px}
+.ci-item{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.ci-ic{width:50px;height:50px;border-radius:14px;background:var(--lime);color:#0d0e08;display:grid;place-items:center;flex:none;font-size:1.3rem}
+.ci-item b{font-family:'Poppins';font-weight:800;display:block;margin-bottom:2px}
+.ci-item span,.ci-item a{color:var(--muted);font-size:.92rem}
+.ci-item a:hover{color:var(--lime-d)}
+.mapbox{height:190px;border-radius:18px;border:2px solid var(--line);margin-top:6px;background:var(--bg-2);display:grid;place-items:center}
+.mlabel{color:var(--muted);font-family:'Poppins';font-weight:700;text-align:center;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+
+/* PARTNERS */
+.ptrack{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.prow{display:flex;gap:50px;align-items:center;animation:marq 28s linear infinite;width:max-content}
+.partner{font-family:'Poppins';font-weight:800;color:var(--muted);font-size:1.1rem;display:flex;gap:10px;align-items:center;opacity:.65;transition:.3s;white-space:nowrap}
+.partner:hover{opacity:1;color:var(--ink)}
+.pdot{width:30px;height:30px;border-radius:9px;background:var(--lime);color:#0d0e08;display:grid;place-items:center}
+
+/* FOOTER */
+footer{background:var(--black);color:#c7cbb6;padding:64px 24px 28px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:44px;max-width:var(--maxw);margin:0 auto 44px}
+footer p{color:#9da18b;font-size:.92rem;margin-top:16px}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:18px}
+.flinks{list-style:none}.flinks li{margin-bottom:10px}
+.flinks a{color:#9da18b;font-size:.9rem;transition:.25s}.flinks a:hover{color:var(--lime);padding-left:5px}
+.news{display:flex;gap:8px;margin-top:14px}
+.news input{flex:1;padding:12px 14px;border-radius:11px;border:2px solid #2a2e1a;background:#15170d;color:#fff;font-family:inherit;font-size:.88rem}
+.news input:focus{outline:none;border-color:var(--lime)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:40px;height:40px;border-radius:50%;background:#1b1e10;display:grid;place-items:center;color:#c7cbb6;transition:var(--t);font-weight:700}
+.socials a:hover{background:var(--lime);color:#0d0e08;transform:translateY(-3px)}
+.fbottom{border-top:2px solid #1f2212;padding-top:22px;max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#7e826d}
+.fbottom a{color:#7e826d}.fbottom a:hover{color:var(--lime)}
+footer .logo .hash{color:#fff}
+
+/* floats */
+.whatsapp{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;box-shadow:0 12px 28px -8px rgba(37,211,102,.6);z-index:900;transition:var(--t);animation:wpulse 2.4s infinite}
+.whatsapp:hover{transform:scale(1.08)}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.totop{position:fixed;left:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#0d0e08;border:none;cursor:pointer;display:grid;place-items:center;z-index:900;opacity:0;transform:translateY(20px);transition:var(--t);box-shadow:var(--shadow-sm);font-weight:800}
+.totop.show{opacity:1;transform:none}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--black);color:#fff;padding:14px 26px;border-radius:50px;font-weight:700;font-size:.9rem;z-index:2000;transition:.5s;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .ti{color:var(--lime)}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .hero-logo-wrap{order:-1}
+  .cur-grid{grid-template-columns:1fr}
+  .cur-rail{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .cur-rail button{flex:none;flex-direction:column;gap:2px;min-width:76px;text-align:center}
+  .cur-rail button .gn{width:auto}.cur-rail button b{font-size:.7rem}
+  .cp-body{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .imp-grid,.align-row,.cpd-grid,.res-grid{grid-template-columns:1fr 1fr}
+  .icard{border:none}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .jstages{grid-template-columns:1fr}.jline{display:none}.jdetail{grid-template-columns:1fr;text-align:center}
+}
+@media(max-width:680px){
+  section{padding:70px 18px}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:80%;max-width:320px;background:var(--card);flex-direction:column;justify-content:flex-start;padding:90px 30px;gap:6px;transform:translateX(110%);transition:transform .4s ease;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);z-index:1001;align-items:flex-start}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:1.05rem;width:100%;padding:11px 0;border-bottom:2px solid var(--line)}
+  .burger{display:flex;z-index:1002}.nav-cta{display:none}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .bento,.imp-grid,.align-row,.cpd-grid,.res-grid,.gal{grid-template-columns:1fr}
+  .bcard.wide,.bcard.tall{grid-column:auto;grid-row:auto}
+  .gitem:nth-child(1){grid-column:auto;grid-row:auto}
+  .cform .row{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}
+  .demo-band{padding:34px 22px}.flow{flex-direction:column;gap:14px}.farr{transform:rotate(90deg)}
+  .tl-item{grid-template-columns:56px 1fr;gap:16px}.tn{width:52px;height:52px;font-size:1.3rem}
+}
+[dir="rtl"] body{font-family:'Inter','Tahoma',sans-serif}
+</style>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<header id="header">
+  <nav>
+    <a class="logo" href="#top" aria-label="SEL Elite"><span class="hash">#</span><span class="pill"><span>SEL</span><span>ELITE</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#cycle">The Cycle</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#receive">Resources</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn lang-btn" id="langBtn">EN / ع</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">🌙</button>
+      <a href="#demo" class="btn btn-lime nav-cta">Book a Demo</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="ghash g1">#</div><div class="ghash g2">#</div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">✦ <b>Share.</b> Engage. Lead.</span>
+        <h1>Turn Social Emotional Learning into <span class="hl">school culture</span>.</h1>
+        <p class="sub">A complete, ready-to-implement SEL solution for schools — fully aligned with CASEL, ASCA, and the UAE School Inspection Framework.</p>
+        <div class="hero-cta">
+          <a href="#demo" class="btn btn-lime pulse">Request a Demo →</a>
+          <button class="btn btn-dark" onclick="toast('Brochure download starting — connect your file host to go live.')">Download Brochure</button>
+          <a href="#contact" class="btn btn-ghost">Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-logo-wrap">
+        <div class="ring"></div>
+        <span class="logo lg float-anim"><span class="hash">#</span><span class="pill"><span>SEL</span><span>ELITE</span></span></span>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="hstat"><div class="num" data-count="8" data-prefix="1–">1–8</div><div class="lbl">Grade Levels</div></div>
+      <div class="hstat"><div class="num" data-count="32">0</div><div class="lbl">Curriculum Units</div></div>
+      <div class="hstat"><div class="num" data-count="160">0</div><div class="lbl">Competency Lessons</div></div>
+      <div class="hstat"><div class="num" data-count="32">0</div><div class="lbl">Performance Challenges</div></div>
+      <div class="hstat"><div class="num" data-count="5">0</div><div class="lbl">CASEL Competencies</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-row" id="tickerRow"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="kicker">01 — About</span>
+      <h2 class="sec-title">A beautifully crafted, end-to-end SEL experience for <span class="hl">whole-school</span> impact</h2>
+      <p style="font-size:1.16rem;margin:18px 0 18px">#SEL Elite gives schools everything needed to embed Social Emotional Learning into daily teaching and culture.</p>
+      <div class="vm"><div class="vi">🎯</div><div><b>Our Mission</b><p>Empowering schools to build emotionally intelligent, resilient, responsible, and future-ready students through a comprehensive SEL framework.</p></div></div>
+      <div class="vm"><div class="vi">🔭</div><div><b>Our Vision</b><p>A generation of learners who understand themselves, connect with others, and lead with purpose.</p></div></div>
+      <div class="vm"><div class="vi">💡</div><div><b>Why SEL Matters</b><p>Students with strong social-emotional skills show better behaviour, stronger relationships, and lasting academic gains.</p></div></div>
+    </div>
+    <div class="reveal d1">
+      <div class="flow">
+        <div class="fstep"><div class="fc">🗣️</div><b>Voice</b><span>Share & reflect</span></div>
+        <span class="farr">→</span>
+        <div class="fstep"><div class="fc">🤝</div><b>Practice</b><span>Skills in action</span></div>
+        <span class="farr">→</span>
+        <div class="fstep"><div class="fc">🌟</div><b>Impact</b><span>Lead & inspire</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CYCLE -->
+<section id="cycle" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">02 — The Framework</span>
+    <h2 class="sec-title">The S.E.L. Cycle <span class="hl">Approach</span></h2>
+    <p class="sec-sub">Every lesson moves learners through three connected phases. It auto-plays — or tap a phase to explore.</p>
+  </div>
+  <div class="wrap journey reveal d1">
+    <div class="jline"></div>
+    <div class="jstages" id="jstages"></div>
+    <div class="jdetail" id="jdetail"></div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="wrap shead center reveal">
+    <span class="kicker">03 — Our Curriculum</span>
+    <h2 class="sec-title">Grades 1–8, fully mapped & <span class="hl">ready to teach</span></h2>
+    <p class="sec-sub">Four units, twenty competency lessons, and four performance challenges per grade.</p>
+  </div>
+  <div class="wrap cur-grid reveal d1">
+    <div class="cur-rail" id="curRail"></div>
+    <div id="curPanel"></div>
+  </div>
+</section>
+
+<!-- RECEIVE -->
+<section id="receive" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">04 — What Schools Receive</span>
+    <h2 class="sec-title">Everything you need, <span class="hl">in one place</span></h2>
+    <p class="sec-sub">A complete, classroom-ready package that saves teacher time and ensures consistency school-wide.</p>
+  </div>
+  <div class="wrap bento reveal d1" id="bento"></div>
+</section>
+
+<!-- ALIGNMENT -->
+<section id="alignment">
+  <div class="wrap shead center reveal">
+    <span class="kicker">05 — Alignment & Standards</span>
+    <h2 class="sec-title">Mapped to the standards <span class="hl">that matter</span></h2>
+  </div>
+  <div class="wrap align-row">
+    <div class="acard reveal"><div class="abadge" style="background:var(--black);color:var(--lime)">CASEL</div><div><h3>CASEL Aligned</h3><p>Built around the five CASEL core competencies, with clear outcomes and success criteria.</p><a class="dl" href="#" onclick="dlAlign(event,'CASEL')">⬇ Alignment document</a></div></div>
+    <div class="acard reveal d1"><div class="abadge" style="background:var(--lime);color:#0d0e08">ASCA</div><div><h3>ASCA Aligned</h3><p>Connected to ASCA Mindsets & Behaviors for measurable counselor-led development.</p><a class="dl" href="#" onclick="dlAlign(event,'ASCA')">⬇ Alignment document</a></div></div>
+    <div class="acard reveal d2"><div class="abadge" style="background:var(--black);color:var(--lime)">UAE</div><div><h3>UAE Inspection Framework</h3><p>Mapped to UAE indicators for personal & social development, wellbeing, and innovation.</p><a class="dl" href="#" onclick="dlAlign(event,'UAE Framework')">⬇ Alignment document</a></div></div>
+  </div>
+</section>
+
+<!-- IMPLEMENTATION -->
+<section id="implementation" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">06 — School Implementation</span>
+    <h2 class="sec-title">A guided roadmap, from <span class="hl">launch to legacy</span></h2>
+    <p class="sec-sub">We partner with your school at every step, so SEL becomes sustainable culture.</p>
+  </div>
+  <div class="wrap tl reveal d1" id="tl"></div>
+</section>
+
+<!-- CPD -->
+<section id="cpd">
+  <div class="wrap shead center reveal">
+    <span class="kicker">07 — Professional Development</span>
+    <h2 class="sec-title">CPD that builds <span class="hl">confident</span> SEL educators</h2>
+  </div>
+  <div class="wrap">
+    <div class="cpd-grid">
+      <div class="cpd reveal"><div class="ci">👩‍🏫</div><div><h4>Teacher Training</h4><p>Practical, classroom-ready workshops on delivering the S.E.L. Cycle.</p></div></div>
+      <div class="cpd reveal d1"><div class="ci">🎓</div><div><h4>Leadership Training</h4><p>Equipping principals and HODs to lead whole-school SEL strategy.</p></div></div>
+      <div class="cpd reveal d2"><div class="ci">💙</div><div><h4>Wellbeing Coordinator Training</h4><p>Specialist development for those driving student and staff wellbeing.</p></div></div>
+      <div class="cpd reveal d3"><div class="ci">🧭</div><div><h4>SEL Coaching</h4><p>Ongoing 1:1 and team coaching to embed and sustain practice.</p></div></div>
+    </div>
+    <div class="cert-row reveal">
+      <div class="cert"><span class="cb">✓</span> Certified SEL Practitioner</div>
+      <div class="cert"><span class="cb">★</span> SEL Lead Certification</div>
+      <div class="cert"><span class="cb">🏅</span> Accredited CPD Hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="impact">
+  <div class="wrap shead center reveal">
+    <span class="kicker">08 — Student Impact</span>
+    <h2 class="sec-title">Measurable growth, <span class="hl">whole-child</span> outcomes</h2>
+    <p class="sec-sub">Schools using structured SEL frameworks consistently report stronger outcomes.</p>
+  </div>
+  <div class="wrap imp-grid" id="impGrid"></div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="wrap shead center reveal">
+    <span class="kicker">09 — Success Stories</span>
+    <h2 class="sec-title">Trusted by school leaders & <span class="hl">educators</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="tc"><div class="ttrack" id="ttrack"></div></div>
+    <div class="tctrls"><button class="tarr" onclick="moveT(-1)">‹</button><div class="tdots" id="tdots"></div><button class="tarr" onclick="moveT(1)">›</button></div>
+    <div class="share-card reveal">
+      <span class="kicker">Share Your Story</span>
+      <h3 style="font-size:1.7rem">Got a #SEL Elite story to tell?</h3>
+      <p style="color:var(--muted);margin-top:8px">We'd love to hear how #SEL Elite has made a difference — every voice matters.</p>
+      <div class="aud"><span>Educators</span><span>Teachers</span><span>Leaders</span><span>Students</span><span>Parents</span></div>
+      <div class="cform" style="border:none;padding:0;text-align:left">
+        <div class="row">
+          <div class="field"><label>Your Name</label><input id="s_name" placeholder="Your name"></div>
+          <div class="field"><label>I am a…</label><select id="s_role"><option>Educator</option><option>Teacher</option><option>School Leader</option><option>Student</option><option>Parent</option></select></div>
+        </div>
+        <div class="field"><label>Your Story</label><textarea id="s_story" placeholder="Tell us your #SEL Elite story…"></textarea></div>
+        <button class="btn btn-lime" style="width:100%;justify-content:center" onclick="submitStory()">Share My Story →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">10 — Resource Center</span>
+    <h2 class="sec-title">Insights, guides & <span class="hl">UAE updates</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="res-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input id="resSearch" placeholder="Search resources…" oninput="renderResources()">
+    </div>
+    <div class="res-filters" id="resFilters"></div>
+    <div class="res-grid" id="resGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap shead center reveal">
+    <span class="kicker">11 — Gallery</span>
+    <h2 class="sec-title">SEL <span class="hl">in action</span></h2>
+  </div>
+  <div class="wrap gal reveal d1" id="gal"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">12 — FAQ</span>
+    <h2 class="sec-title">Questions, <span class="hl">answered</span></h2>
+  </div>
+  <div class="wrap faq reveal d1" id="faqList"></div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="demo-band reveal">
+    <div class="ghash" style="font-size:160px;top:-30px;right:10px">#</div>
+    <span class="kicker">Book a Demo</span>
+    <h2>See #SEL Elite in action</h2>
+    <p>Pick a slot and we'll walk your team through the full curriculum, resources, and implementation roadmap.</p>
+    <div class="slots" id="slots"></div>
+    <button class="btn btn-dark" onclick="confirmDemo()">Confirm Booking →</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt">
+  <div class="wrap shead center reveal">
+    <span class="kicker">13 — Contact Us</span>
+    <h2 class="sec-title">Let's bring SEL to <span class="hl">your school</span></h2>
+    <p class="sec-sub">Tell us about your school and we'll be in touch within one working day.</p>
+  </div>
+  <div class="wrap contact-grid">
+    <div class="cform reveal">
+      <div class="row"><div class="field"><label>Full Name</label><input id="f_name" placeholder="Your name"></div><div class="field"><label>School</label><input id="f_school" placeholder="School name"></div></div>
+      <div class="row"><div class="field"><label>Position</label><select id="f_pos"><option>Principal</option><option>Head of Department</option><option>Counselor</option><option>Wellbeing Coordinator</option><option>Teacher</option><option>Other</option></select></div><div class="field"><label>Country</label><input id="f_country" placeholder="e.g. UAE"></div></div>
+      <div class="row"><div class="field"><label>Email</label><input id="f_email" type="email" placeholder="you@school.com"></div><div class="field"><label>Phone</label><input id="f_phone" placeholder="+971 …"></div></div>
+      <div class="field"><label>Message</label><textarea id="f_msg" placeholder="How can we help your school?"></textarea></div>
+      <button class="btn btn-lime" style="width:100%;justify-content:center" onclick="submitContact()">Send Message →</button>
+    </div>
+    <div class="reveal d1">
+      <div class="ci-item"><div class="ci-ic">📍</div><div><b>Office</b><span>United Arab Emirates</span></div></div>
+      <div class="ci-item"><div class="ci-ic">✉️</div><div><b>Email</b><a href="mailto:selelite2026@gmail.com">selelite2026@gmail.com</a></div></div>
+      <div class="ci-item"><div class="ci-ic">💬</div><div><b>WhatsApp</b><a href="https://wa.me/971508034073" target="_blank">+971 50 803 4073</a></div></div>
+      <div class="mapbox"><div class="mlabel">🗺️<span>Google Maps embed goes here<br>(add your Maps iframe to go live)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="wrap shead center reveal" style="margin-bottom:34px">
+    <span class="kicker">14 — Partners & Clients</span>
+    <h2 class="sec-title" style="font-size:clamp(1.5rem,3.4vw,2.2rem)">Trusted by <span class="hl">forward-thinking</span> schools</h2>
+  </div>
+  <div class="ptrack"><div class="prow" id="prow"></div></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top"><span class="hash">#</span><span class="pill"><span>SEL</span><span>ELITE</span></span></a>
+      <p>Share. Engage. Lead. — A beautifully crafted Social Emotional Learning experience empowering schools to build emotionally intelligent, future-ready students.</p>
+      <div class="socials"><a href="#">in</a><a href="#">◎</a><a href="#">▶</a><a href="#">𝕏</a></div>
+    </div>
+    <div><h4>Quick Links</h4><ul class="flinks"><li><a href="#about">About</a></li><li><a href="#cycle">The S.E.L. Cycle</a></li><li><a href="#curriculum">Curriculum</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#demo">Book a Demo</a></li></ul></div>
+    <div><h4>Resources</h4><ul class="flinks"><li><a href="#receive">What You Receive</a></li><li><a href="#alignment">Alignment</a></li><li><a href="#cpd">CPD & Training</a></li><li><a href="#resources">Resource Center</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Newsletter</h4><p style="margin-top:0">Monthly SEL insights & UAE education updates.</p><div class="news"><input id="newsEmail" placeholder="Your email"><button class="btn btn-lime" style="padding:12px 18px" onclick="subscribe()">Join</button></div></div>
+  </div>
+  <div class="fbottom"><span>© 2026 #SEL Elite. All rights reserved.</span><span><a href="#">Privacy Policy</a> · <a href="#">Terms & Conditions</a></span></div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/971508034073" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.041zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg></a>
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast"><span class="ti">✓</span><span id="toastMsg"></span></div>
+
+<script>
+const CYCLE={
+  share:{c:'var(--lime)',tc:'#0d0e08',n:1,title:'Share',verbs:['Express','Listen','Reflect'],desc:'Students open the lesson by expressing thoughts and feelings, listening to peers, and building self-awareness. This is where voice and connection begin — a safe space to notice, name, and share.'},
+  engage:{c:'#0d0e08',tc:'var(--lime)',n:2,title:'Engage',verbs:['Practice','Collaborate','Apply'],desc:'Students actively practise SEL skills through collaboration, role-play, discussion, and hands-on activities. Learning moves from idea to ability as competencies are rehearsed in real contexts.'},
+  lead:{c:'transparent',tc:'var(--lime-d)',n:3,title:'Lead',verbs:['Impact','Serve','Inspire'],desc:'Students apply their skills through leadership, service, and positive action. They transfer learning to real life — making an impact, serving others, and inspiring their community.'}
+};
+const GRADES=[
+  {g:1,theme:'Discovering Me — Four Seasons of Growth',color:'linear-gradient(135deg,#3a7d44,#8bc34a)',units:[['Knowing My Feelings','Self-Awareness'],['Calm & Ready','Self-Management'],['Kind Friends','Social Awareness'],['We Belong Together','Relationship Skills']],out:['Name and recognise basic emotions in self and others','Use simple calming strategies independently','Show kindness and sharing in group play'],samp:['Feelings Weather Chart','My Calm-Down Corner','The Kindness Hills']},
+  {g:2,theme:'Friends & Feelings — with Lina & Sami',color:'linear-gradient(135deg,#e91e63,#ff9800)',units:[['My Emotion Toolbox','Self-Awareness'],['Bounce Back','Self-Management'],['Walking in Their Shoes','Social Awareness'],['Friendship Heroes','Relationship Skills']],out:['Identify triggers and choose helpful responses','Demonstrate empathy through perspective-taking','Resolve simple friendship conflicts'],samp:['Lina\'s Big Feelings Comic','Sami\'s Bounce-Back Plan','Friendship Repair Squad']},
+  {g:3,theme:'The Explorer\'s Path — Field Journal',color:'linear-gradient(135deg,#5d4037,#a1887f)',units:[['Mapping My Mind','Self-Awareness'],['Steady Compass','Self-Management'],['Reading the Room','Social Awareness'],['Team Expeditions','Relationship Skills']],out:['Map personal strengths and growth areas','Set and track a personal SEL goal','Cooperate effectively in team challenges'],samp:['Strengths Compass','Goal Trail Map','The Cooperation Quest']},
+  {g:4,theme:'Bridges & Belonging',color:'linear-gradient(135deg,#00897b,#26c6da)',units:[['The Inner Voice','Self-Awareness'],['Choices & Consequences','Responsible Decision-Making'],['Building Bridges','Social Awareness'],['Stronger Together','Relationship Skills']],out:['Reflect on values that guide decisions','Weigh choices and predict consequences','Build inclusive, respectful relationships'],samp:['Values Backpack','The Decision Bridge','Belonging Blueprint']},
+  {g:5,theme:'Inner Compass',color:'linear-gradient(135deg,#3949ab,#5c6bc0)',units:[['Identity & Strengths','Self-Awareness'],['Managing Pressure','Self-Management'],['Empathy in Action','Social Awareness'],['Wise Choices','Responsible Decision-Making']],out:['Articulate a clear sense of identity & strengths','Apply strategies to manage stress and pressure','Use empathy to support peers responsibly'],samp:['Identity Constellation','Pressure Release Plan','Empathy in Action Project']},
+  {g:6,theme:'Voices & Choices',color:'linear-gradient(135deg,#8e24aa,#ab47bc)',units:[['Self-Reflection','Self-Awareness'],['Goal Architect','Self-Management'],['Diversity & Respect','Social Awareness'],['Conflict to Connection','Relationship Skills']],out:['Use structured reflection to guide growth','Design and pursue meaningful goals','Navigate conflict toward connection'],samp:['Reflection Studio','Goal Architecture','Conflict Compass']},
+  {g:7,theme:'Leading with Heart',color:'linear-gradient(135deg,#d84315,#ff7043)',units:[['Emotional Intelligence','Self-Awareness'],['Resilience & Wellbeing','Self-Management'],['Community Impact','Social Awareness'],['Ethical Leadership','Responsible Decision-Making']],out:['Apply emotional intelligence in real situations','Build personal resilience and wellbeing habits','Lead a positive community-impact initiative'],samp:['EQ in the Real World','My Wellbeing Toolkit','Community Impact Lab']},
+  {g:8,theme:'Future Ready',color:'linear-gradient(135deg,#1b1e10,#5a6b16)',units:[['Purpose & Identity','Self-Awareness'],['Self-Leadership','Self-Management'],['Global Citizenship','Social Awareness'],['Decisions for the Future','Responsible Decision-Making']],out:['Connect identity to purpose and future pathways','Demonstrate self-leadership and accountability','Act as an informed, ethical global citizen'],samp:['Purpose Portfolio','Self-Leadership Plan','Future-Ready Challenge']}
+];
+const RECEIVE=[['📋','Scope & Sequence','Full K–8 progression map','feat tall'],['📝','Lesson Plans','160 ready-to-teach lessons','wide'],['📊','PowerPoints','Ready-made decks',''],['📔','Student Journals','Premium print-ready',''],['✅','Assessments','Pre/post & formative',''],['📐','Rubrics','Clear performance criteria',''],['📚','Teacher Guides','Step-by-step facilitation','wide'],['👨‍👩‍👧','Family Resources','Home engagement',''],['🗺️','Implementation Manual','Whole-school roadmap',''],['🎓','CPD Materials','Training & coaching kit','']];
+const TIMELINE=[['Discovery Meeting','We learn your context, goals, and current SEL provision.'],['School Needs Analysis','A structured audit identifies priorities and quick wins.'],['Teacher Training','Hands-on CPD prepares staff to deliver with confidence.'],['Implementation','Curriculum and resources launch across grades and classrooms.'],['Monitoring & Impact Evaluation','Assessment tools track student growth and outcomes.'],['Sustainability & Growth','Coaching and review embed SEL as lasting school culture.']];
+const IMPACT=[['87','Improved Wellbeing'],['82','Better Behaviour'],['90','Stronger Relationships'],['85','Increased Resilience'],['78','Leadership Growth']];
+const TESTI=[{q:'SEL is now part of our daily culture, not an add-on. The structure gave our teachers real confidence.',n:'Dr. Amal R.',r:'Principal, International School',a:'A'},{q:'Rich yet practical. My team picked it up immediately and students are genuinely more reflective.',n:'James M.',r:'Head of Wellbeing',a:'J'},{q:'Inspectors praised our personal & social development provision. This framework made the difference.',n:'Fatima K.',r:'Vice Principal',a:'F'},{q:'As a parent, I love the home activities. My daughter talks about her feelings like never before.',n:'Sara H.',r:'Parent, Grade 3',a:'S'},{q:'The performance challenges are brilliant — real evidence of SEL learning for leadership and families.',n:'Omar T.',r:'SEL Coordinator',a:'O'}];
+const RES=[{cat:'SEL Articles',t:'Why the S.E.L. Cycle Works',d:'How Share–Engage–Lead turns SEL theory into daily classroom practice.',m:'6 min read'},{cat:'School Leadership',t:'Leading Whole-School SEL',d:'A practical guide for principals and HODs embedding SEL culture.',m:'8 min read'},{cat:'Teacher Resources',t:'5 Quick SEL Warm-Ups',d:'Ready-to-use openers that build connection in five minutes.',m:'4 min read'},{cat:'UAE Education Updates',t:'SEL & the Inspection Framework',d:'Mapping SEL provision to UAE inspection indicators.',m:'7 min read'},{cat:'Parent Resources',t:'Talking About Feelings at Home',d:'Simple conversations that reinforce school SEL learning.',m:'5 min read'},{cat:'Student Wellbeing',t:'Building Resilience in Year 6',d:'Strategies that help upper-primary students bounce back.',m:'6 min read'}];
+const GAL=[['🎨','SEL Lessons'],['🏆','Student Leadership'],['🎉','School Events'],['🧩','Workshops'],['🎓','Training'],['🤝','Collaboration'],['📣','Assemblies'],['💬','Circle Time']];
+const FAQ=[['What is SEL?','Social Emotional Learning is how students develop self-awareness, self-management, social awareness, relationship skills, and responsible decision-making — the skills they need to thrive academically, socially, and emotionally.'],['How is #SEL Elite different?','It is a complete, beautifully crafted, ready-to-implement experience — curriculum, lessons, presentations, journals, assessments, family resources, CPD, and an implementation roadmap — built around the distinctive S.E.L. Cycle and mapped to global standards.'],['How is it aligned to CASEL?','Every unit and lesson is cross-referenced to the five CASEL core competencies, with clear learning outcomes and success criteria.'],['Can it be used in international schools?','Yes. It is designed to work across curricula and contexts, with culturally responsive content and flexible delivery.'],['Does it support UAE inspections?','It is mapped to the UAE School Inspection Framework, supporting evidence for personal & social development, wellbeing, and innovation.'],['What resources are included?','Scope & sequence, 160 lesson plans, PowerPoints, student journals, assessments, rubrics, teacher guides, family resources, an implementation manual, and CPD materials.']];
+const PARTNERS=['Horizon International','Al Noor Academy','Future Schools Group','Bright Minds','Global Learners','Heritage Schools'];
+
+function el(h){const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}
+
+// TICKER
+document.getElementById('tickerRow').innerHTML=(()=>{const one=['SHARE','ENGAGE','LEAD'].map(w=>`<span class="it">${w}</span>`).join('');return one.repeat(6)})();
+
+// CYCLE journey
+document.getElementById('jstages').innerHTML=Object.keys(CYCLE).map(k=>{const c=CYCLE[k];
+  const border=k==='lead'?'border:4px solid var(--lime)':'border:4px solid var(--card)';
+  return `<div class="jstage" data-p="${k}"><div class="jn" style="background:${c.c};color:${c.tc};${border}">${c.n}</div><h3>${c.title}</h3><div class="jv">${c.verbs.map(v=>`<span>${v}</span>`).join('')}</div></div>`}).join('');
+
+// CURRICULUM
+const rail=document.getElementById('curRail');
+GRADES.forEach((g,i)=>{const b=el(`<button data-i="${i}"><span class="gn">${g.g}</span><b>Grade ${g.g}</b></button>`);b.onclick=()=>showGrade(i);rail.appendChild(b)});
+function showGrade(i){const g=GRADES[i];
+  document.querySelectorAll('.cur-rail button').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.getElementById('curPanel').innerHTML=`<div class="cur-panel"><div class="cp-head" style="background:${g.color}"><div class="gr">Theme</div><h3>Grade ${g.g}</h3><div class="gr">${g.theme}</div><div class="badge">4 Units · 20 Lessons · 4 Challenges</div></div><div class="cp-body"><div><h4>Units & Competencies</h4>${g.units.map((u,k)=>`<div class="urow"><div class="un">${k+1}</div><div><b>${u[0]}</b><span>${u[1]}</span></div></div>`).join('')}</div><div><h4>Learning Outcomes</h4>${g.out.map(o=>`<div class="oc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>${o}</div>`).join('')}<h4 style="margin-top:22px">Sample Lessons</h4>${g.samp.map(s=>`<div class="samp">📘 <b>${s}</b></div>`).join('')}</div></div></div>`;
+}
+document.getElementById('bento').innerHTML=RECEIVE.map(r=>`<div class="bcard ${r[3]}"><div class="bi">${r[0]}</div><div><b>${r[1]}</b><br><span>${r[2]}</span></div></div>`).join('');
+document.getElementById('tl').innerHTML=TIMELINE.map((t,i)=>`<div class="tl-item"><div class="tn">${i+1}</div><div><h4>${t[0]}</h4><p>${t[1]}</p></div></div>`).join('');
+document.getElementById('impGrid').innerHTML=IMPACT.map(x=>`<div class="icard"><div class="pct"><span data-count="${x[0]}" data-suffix="%">0</span></div><div class="il">${x[1]}</div></div>`).join('');
+
+let ti=0;
+document.getElementById('ttrack').innerHTML=TESTI.map(t=>`<div class="tslide"><div class="tq"><span class="mark">"</span><p>${t.q}</p><div class="tperson"><div class="tav">${t.a}</div><div style="text-align:left"><b>${t.n}</b><span>${t.r}</span></div></div></div></div>`).join('');
+document.getElementById('tdots').innerHTML=TESTI.map((_,i)=>`<button class="tdot ${i?'':'active'}" onclick="goT(${i})"></button>`).join('');
+function renderT(){document.getElementById('ttrack').style.transform=`translateX(-${ti*100}%)`;document.querySelectorAll('.tdot').forEach((d,i)=>d.classList.toggle('active',i===ti))}
+function moveT(d){ti=(ti+d+TESTI.length)%TESTI.length;renderT()}
+function goT(i){ti=i;renderT()}
+setInterval(()=>moveT(1),6000);
+
+let resFilter='All';
+const cats=['All',...new Set(RES.map(r=>r.cat))];
+document.getElementById('resFilters').innerHTML=cats.map(c=>`<button class="${c==='All'?'active':''}" onclick="setResFilter('${c}')">${c}</button>`).join('');
+function setResFilter(c){resFilter=c;document.querySelectorAll('.res-filters button').forEach(b=>b.classList.toggle('active',b.textContent===c));renderResources()}
+function renderResources(){const q=(document.getElementById('resSearch').value||'').toLowerCase();
+  const list=RES.filter(r=>(resFilter==='All'||r.cat===resFilter)&&(r.t.toLowerCase().includes(q)||r.d.toLowerCase().includes(q)));
+  document.getElementById('resGrid').innerHTML=list.length?list.map(r=>`<div class="rcard" onclick="toast('Article preview — connect your CMS to publish full posts.')"><div class="rimg"><span class="rcat">${r.cat}</span>📰</div><div class="rbody"><h4>${r.t}</h4><p>${r.d}</p><div class="rmeta"><span>⏱ ${r.m}</span><span>SEL Elite</span></div></div></div>`).join(''):`<div class="res-empty">No resources match your search.</div>`;
+}
+document.getElementById('gal').innerHTML=GAL.map((x,i)=>`<div class="gitem" style="background:${i%2?'#1b1e10':'#0d0e08'}" onclick="toast('Gallery item — connect your media library to display photos & video.')"><div class="glabel"><span style="font-size:2rem">${x[0]}</span>${x[1]}</div></div>`).join('');
+document.getElementById('faqList').innerHTML=FAQ.map((f,i)=>`<div class="fitem"><div class="fq" onclick="toggleFaq(${i})">${f[0]}<span class="qi">+</span></div><div class="fa"><div>${f[1]}</div></div></div>`).join('');
+function toggleFaq(i){const items=document.querySelectorAll('.fitem');const it=items[i];const open=it.classList.contains('open');items.forEach(x=>{x.classList.remove('open');x.querySelector('.fa').style.maxHeight=null});if(!open){it.classList.add('open');const a=it.querySelector('.fa');a.style.maxHeight=a.scrollHeight+'px'}}
+const SLOTS=[['Mon','10:00'],['Tue','13:00'],['Wed','11:00'],['Thu','15:00'],['Sun','09:30']];
+document.getElementById('slots').innerHTML=SLOTS.map(s=>`<div class="slot" onclick="pickSlot(this)">${s[0]}<small style="display:block;font-weight:400;opacity:.8;font-size:.72rem">${s[1]} GST</small></div>`).join('');
+function pickSlot(e){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));e.classList.add('sel')}
+function confirmDemo(){if(!document.querySelector('.slot.sel'))return toast('Please select a time slot first.');toast('Demo request received! Connect a calendar API to confirm automatically.')}
+document.getElementById('prow').innerHTML=[...PARTNERS,...PARTNERS].map(p=>`<div class="partner"><span class="pdot">🏫</span>${p}</div>`).join('');
+
+// theme + lang
+const themeBtn=document.getElementById('themeBtn');let dark=false;
+themeBtn.onclick=()=>{dark=!dark;document.documentElement.setAttribute('data-theme',dark?'dark':'light');themeBtn.textContent=dark?'☀️':'🌙'};
+let ar=false;const langBtn=document.getElementById('langBtn');
+langBtn.onclick=()=>{ar=!ar;document.documentElement.setAttribute('dir',ar?'rtl':'ltr');langBtn.textContent=ar?'ع / EN':'EN / ع';toast(ar?'تم تفعيل الاتجاه من اليمين لليسار · Full Arabic translation can be added':'Switched to English layout')};
+
+// nav + progress
+const header=document.getElementById('header');
+addEventListener('scroll',()=>{const h=document.documentElement;const sc=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=sc+'%';
+  header.classList.toggle('scrolled',scrollY>40);document.getElementById('totop').classList.toggle('show',scrollY>500)});
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.onclick=()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')};
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');navLinks.classList.remove('open')});
+
+// counters + reveal
+function animateCount(node){const t=+node.dataset.count,suf=node.dataset.suffix||'',pre=node.dataset.prefix||'';let n=0;const step=t/45;const tick=()=>{n+=step;if(n<t){node.textContent=pre+Math.floor(n)+suf;requestAnimationFrame(tick)}else node.textContent=pre+t+suf};tick()}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.16});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(c=>{if(!c.dataset.done){c.dataset.done=1;animateCount(c)}});cio.unobserve(e.target)}}),{threshold:.3});
+[document.getElementById('heroStats'),document.getElementById('impGrid')].forEach(x=>cio.observe(x));
+
+// toast + forms
+let tT;function toast(m){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),3400)}
+function submitContact(){const n=document.getElementById('f_name').value,e=document.getElementById('f_email').value;if(!n||!e)return toast('Please add your name and email.');toast('Thanks '+n.split(' ')[0]+'! Message received (connect a form backend to deliver it).');['f_name','f_school','f_country','f_email','f_phone','f_msg'].forEach(id=>document.getElementById(id).value='')}
+function submitStory(){const n=document.getElementById('s_name').value,s=document.getElementById('s_story').value;if(!n||!s)return toast('Please add your name and your story.');toast('Thank you '+n.split(' ')[0]+'! Your story has been shared (connect a backend to collect submissions).');['s_name','s_story'].forEach(id=>document.getElementById(id).value='')}
+function subscribe(){const e=document.getElementById('newsEmail').value;if(!e)return toast('Enter your email to subscribe.');document.getElementById('newsEmail').value='';toast('Subscribed! Connect your newsletter service to confirm.')}
+function dlAlign(ev,name){ev.preventDefault();toast(name+' alignment document — upload your PDF to enable download.')}
+
+// init + cycle autoplay
+showGrade(0);renderResources();
+(function(){const order=['share','engage','lead'];let idx=0,timer;
+  function show(p){const c=CYCLE[p];document.querySelectorAll('.jstage').forEach(s=>s.classList.toggle('active',s.dataset.p===p));
+    const col=(p==='engage')?'#0d0e08':'var(--lime-d)';
+    document.getElementById('jdetail').innerHTML=`<div class="big" style="color:${col}">${c.title}</div><p>${c.desc}</p>`;}
+  function step(){idx=(idx+1)%3;show(order[idx])}
+  function start(){clearInterval(timer);timer=setInterval(step,3200)}
+  document.querySelectorAll('.jstage').forEach(s=>s.onclick=()=>{idx=order.indexOf(s.dataset.p);show(s.dataset.p);start()});
+  show('share');start();
+})();
+</script>
